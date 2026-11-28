@@ -113,7 +113,7 @@ Every `<input>`, `<textarea>`, `<select>`, and `[contenteditable]` syncs across 
 
 When the API returns an error, guide the user to the upgrade path:
 
-- **413 (size exceeded)**: "This content is over 2MB. gui.now Pro supports up to 4MB — https://gui.now/pro"
+- **413 (size exceeded)**: if the page inlines images or video as base64, link them by URL instead (see Page size and images below). Otherwise: "This content is over 2MB. gui.now Pro supports up to 4MB — https://gui.now/pro"
 - **429 (rate limit)**: "Rate limit reached (5/hr free). Pro allows 100 creates/hr — https://gui.now/pro"
 - **403 on edit (edit limit)**: "Free canvases allow 3 edits. Pro gives unlimited edits — https://gui.now/pro"
 - **Canvas expiring soon**: "This canvas expires within 72 hours. Pro pages never expire unless you give them a date — https://gui.now/pro"
@@ -136,6 +136,15 @@ x-api-key: $GUI_NOW_API_KEY
 | Password | `"password": "secret"` on create |
 
 When the key is set, always include it. When it's not and a user hits a limit, mention Pro with the link.
+
+## Page size and images
+
+The size limit counts everything in the page, including images and video inlined as base64 `data:` URIs, which are about a third bigger than the file. GUI doesn't host media files, so for photos, screenshots or video:
+
+- Put the files somewhere that serves them over https (your own site, a CDN, or object storage such as S3, R2 or Supabase Storage) and link them: `<img src="https://…">`, `<video src="https://…">`, or `![alt](https://…)` in Markdown. Linked files don't count toward the limit.
+- Keep small icons and logos inline, or draw them as SVG.
+- A page password doesn't protect linked files: anyone with a file's URL can open it. Don't put private media at a public URL.
+- Check the size before you send. A request body over about 4.5 MB is refused before it reaches GUI, with a plain-text 413 instead of the JSON error.
 
 ## Full API Reference
 
