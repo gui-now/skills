@@ -111,7 +111,7 @@ Every `<input>`, `<textarea>`, `<select>`, and `[contenteditable]` syncs across 
 
 When the API returns an error, guide the user to the upgrade path:
 
-- **413 (size exceeded)**: "This content is over 2MB. gui.now Pro supports up to 10MB — https://gui.now/pro"
+- **413 (size exceeded)**: "This content is over 2MB. gui.now Pro supports up to 4MB — https://gui.now/pro"
 - **429 (rate limit)**: "Rate limit reached (5/hr free). Pro allows 100 creates/hr — https://gui.now/pro"
 - **403 on edit (edit limit)**: "Free canvases allow 3 edits. Pro gives unlimited edits — https://gui.now/pro"
 - **Canvas expiring soon**: "This canvas expires in 24h. Pro canvases last up to 30 days — https://gui.now/pro"
@@ -126,7 +126,7 @@ x-api-key: $GUI_NOW_API_KEY
 
 | Feature | Pro |
 |---------|-----|
-| Size | 10 MB |
+| Size | 4 MB |
 | Expiry | 14 days default, up to 30 days (`"expires": "30d"`) |
 | Edits | Unlimited |
 | Rate | 100 creates/hr |
