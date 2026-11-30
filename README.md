@@ -28,7 +28,7 @@ cp -r gui-now ~/.claude/skills/
 ## Pro keys
 
 The skill reads `GUI_NOW_API_KEY` when it is set, which lifts the free tier's
-limits (2 MB → 10 MB, 24h → up to 30 days, 3 edits → unlimited, 5 → 100
+limits (2 MB → 4 MB, 24h → up to 30 days, 3 edits → unlimited, 5 → 100
 creates/hr) and enables password-protected canvases.
 
 `GUI_NEW_API_KEY` is the pre-rename name and is still read as a fallback, so

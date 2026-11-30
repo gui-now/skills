@@ -69,7 +69,7 @@ Events: `connected` (on subscribe), `update` (html/title/frames changed).
 |------|---------|-------------|
 | 400 | Invalid body | Check JSON format |
 | 402 | Pro feature on free tier | "This feature requires Pro — gui.now/pro" |
-| 413 | Content too large | "Over 2MB limit. Pro supports 10MB — gui.now/pro" |
+| 413 | Content too large | "Over 2MB limit. Pro supports 4MB — gui.now/pro" |
 | 429 | Rate limited | "Rate limit reached. Pro allows 100/hr — gui.now/pro" |
 
 ## SDKs
