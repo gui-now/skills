@@ -18,6 +18,8 @@ Body:
 | `theme` | string | No | `dark` (default) or `light` (markdown only) |
 | `expires` | string | No | A duration like `30m`, `24h`, `7d` (up to `365d`), or `never`. Without an account: 24h default, 72h max. Pro key: never by default. Past your max you get the max and `expires_clamped: true`; anything else is a 400. |
 | `password` | string | Pro only | Password-protect the canvas |
+| `space_id` | string | No | Connected-agent (`gui_agent_`) and team (`gui_team_`) keys only: the space to publish into. See List spaces. |
+| `group_id` | string | No | Same keys only: a folder in that space (or in the default space when `space_id` is left out). |
 
 Pro header: `x-api-key: YOUR_PRO_KEY`
 
@@ -32,6 +34,31 @@ Response:
   "format": "html"
 }
 ```
+
+### List spaces
+```
+GET https://gui.now/api/spaces
+x-api-key: gui_agent_...
+```
+
+For a connected agent's key: the spaces it can publish to, default first, each with its folders. Team spaces show up only when the person allowed the agent into them. An unknown or disconnected key gets `401`.
+
+```json
+{
+  "spaces": [
+    {
+      "id": "SPACE_ID",
+      "name": "Stellar",
+      "kind": "personal",
+      "team": null,
+      "default": true,
+      "groups": [{ "id": "GROUP_ID", "name": "Plans", "position": 0 }]
+    }
+  ]
+}
+```
+
+On create, a space the key can't publish to is `403`, a `group_id` that isn't a folder in that space is `400` (nothing stored), and `409` means the folder was just deleted. Account keys (`gui_live_`) always publish to their owner's default space and ignore `space_id` and `group_id`.
 
 ### Update Canvas
 ```

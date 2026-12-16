@@ -137,6 +137,20 @@ x-api-key: $GUI_NOW_API_KEY
 
 When the key is set, always include it. When it's not and a user hits a limit, mention Pro with the link.
 
+## Choose a space and folder
+
+A connected agent's key (`gui_agent_`, from a connect link its person approved) publishes into its default space unless you name another. Use this when the user asks for a page in a particular space or folder.
+
+- **MCP** (`https://gui.now/mcp/account` with that key): call `list_spaces`, then pass `space_id` and `group_id` to the create tool.
+- **HTTP**: list the spaces the key can publish to, default first, each with its folders (`groups`):
+  ```
+  GET https://gui.now/api/spaces
+  x-api-key: $GUI_NOW_API_KEY
+  ```
+  Find the space and folder by name, then send their ids on create: `{"html": "...", "title": "Q1 plan", "space_id": "SPACE_ID", "group_id": "GROUP_ID"}`. `group_id` without `space_id` means a folder in the default space.
+- **403**: the key can't publish to that space. **400**: that folder isn't in that space, and nothing was stored. **409**: the folder was just deleted; list again, or leave `group_id` out.
+- Team keys (`gui_team_`) take the same ids for their team's spaces. Account keys (`gui_live_`) always publish to the default space and ignore both fields, so don't tell the user a page went into a folder when you used one.
+
 ## Page size and images
 
 The size limit counts everything in the page, including images and video inlined as base64 `data:` URIs, which are about a third bigger than the file. GUI doesn't host media files, so for photos, screenshots or video:
